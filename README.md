@@ -5,7 +5,8 @@ Minimalistische Web-App zur PDF-Komprimierung mit automatischem File-Cleanup.
 ## Features
 
 - Drag & Drop Upload
-- Automatische Komprimierung mit Ghostscript (ebook-Preset)
+- Komprimierung mit Ghostscript, Auflösung (unverändert, 300, 150 oder 72 DPI) und JPEG-Qualität (95, 80 oder 60 %) wählbar
+- Login mit Passwort (`LOGIN_PASSWORD`)
 - Direkter Download der komprimierten Datei
 - Automatisches Löschen aller Dateien sofort nach Download
 - Keine Persistenz, keine Speicherung
@@ -105,7 +106,7 @@ Es werden **keine Dateien dauerhaft gespeichert**.
 
 ## Limits
 
-- Max. Dateigröße: 50 MB
+- Max. Dateigröße: 250 MB
 - Nur PDF-Dateien erlaubt
 - Timeout: 120 Sekunden pro Komprimierung
 
@@ -113,7 +114,8 @@ Es werden **keine Dateien dauerhaft gespeichert**.
 
 | Endpoint | Methode | Beschreibung |
 |----------|---------|--------------|
-| `/` | GET | Web-Interface |
+| `/` | GET | Web-Interface (ohne Login: Login-Seite) |
+| `/login` | POST | Passwort-Prüfung |
 | `/health` | GET | Health-Check für Container-Orchestration |
 | `/compress` | POST | PDF-Upload und Komprimierung |
 
