@@ -554,7 +554,8 @@ def login():
         response = make_response(redirect("/"))
         response.set_cookie("auth", AUTH_TOKEN, max_age=COOKIE_MAX_AGE, httponly=True, samesite="Lax")
         return response
-    return LOGIN_TEMPLATE.replace("{{ERROR}}", '<div class="error">Falsches Passwort</div>')
+    # 401 statt 200: Nur so sieht CrowdSec am Server Passwort-Raten (POST + 401).
+    return LOGIN_TEMPLATE.replace("{{ERROR}}", '<div class="error">Falsches Passwort</div>'), 401
 
 
 @app.route("/health")
